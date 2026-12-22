@@ -42,8 +42,13 @@ function teeViisiottelu() {
     .concat(teeHahmotus(n));
 }
 
+function teePaivanHaaste() {
+  return kaytaSiementa("jumppatuokio-" + paivanAvain(), teeViisiottelu);
+}
+
 function teeTehtavat(laji) {
   if (laji === "viisiottelu") return teeViisiottelu();
+  if (laji === "paivan_haaste") return teePaivanHaaste();
   if (laji === "matematiikka") return teeMatematiikka();
   if (laji === "muisti") return teeMuisti();
   if (laji === "kieli") return teeKieli();
@@ -231,7 +236,8 @@ function simonNaps(ev) {
 
 function naytaParit(t) {
   const alue = document.getElementById("tehtava-alue");
-  let html = '<div class="pari-ruudukko" id="parit">';
+  const riviLuokka = t.kortit.length >= 8 ? "pari-ruudukko nelja" : "pari-ruudukko";
+  let html = '<div class="' + riviLuokka + '" id="parit">';
   t.kortit.forEach(function (merkki, i) {
     html += '<button type="button" class="pari-kortti" data-i="' + i + '" aria-label="Kortti ' + (i + 1) + '"></button>';
   });
@@ -443,7 +449,7 @@ function lopetaPeli() {
 
   const palkitOts = document.getElementById("loppu-palkit-otsikko");
   const palkit = document.getElementById("loppu-palkit");
-  if (tila.laji === "viisiottelu") {
+  if (tila.laji === "viisiottelu" || tila.laji === "paivan_haaste") {
     palkitOts.classList.remove("piilossa");
     palkit.innerHTML = "";
     ["matematiikka", "muisti", "kieli", "logiikka", "hahmotus"].forEach(function (id) {
@@ -522,6 +528,8 @@ function alusta() {
   asetaEtusivunAika(jumppaAsetukset);
   piirraNimpit();
   piirraLajit();
+  const vm = document.getElementById("versio-merkki");
+  if (vm && typeof JUMPPA_VERSIO === "string") vm.textContent = "Jumppatuokio v" + JUMPPA_VERSIO;
   sidoAsetuksetLomake();
 
   document.querySelectorAll('input[name="aika-tila"]').forEach(function (el) {

@@ -4,6 +4,8 @@
  *
  * timePerQuestionSec: 0 = ei aikarajaa (suositus, etusivun oletus).
  */
+const JUMPPA_VERSIO = "0.4";
+
 const JUMPPA_OLETUKSET = {
   timePerQuestionSec: 0,
   lastTimedSeconds: 20,
@@ -26,15 +28,17 @@ const NIMET_MAX = 5;
 
 const LAJIT = [
   { id: "viisiottelu", nimi: "Viisiottelu", selite: "Pieni setti kaikista viidestä", ikoni: "★" },
-  { id: "matematiikka", nimi: "Matematiikka", selite: "Laskut ja lukujonot", ikoni: "∑" },
-  { id: "muisti", nimi: "Muisti", selite: "Numerot, sanat ja jonot", ikoni: "◉" },
-  { id: "kieli", nimi: "Kieli", selite: "Sanat ja sananlaskut", ikoni: "A" },
-  { id: "logiikka", nimi: "Logiikka", selite: "Päättely ja kuviot", ikoni: "◇" },
-  { id: "hahmotus", nimi: "Hahmotus", selite: "Muodot, kierto ja peili", ikoni: "△" }
+  { id: "paivan_haaste", nimi: "Päivän haaste", selite: "Sama 10 tehtävän setti tänään", ikoni: "☀" },
+  { id: "matematiikka", nimi: "Matematiikka", selite: "Laskut, jonot ja arjen pulmat", ikoni: "∑" },
+  { id: "muisti", nimi: "Muisti", selite: "Numerot, sanat, kuvat ja parit", ikoni: "◉" },
+  { id: "kieli", nimi: "Kieli", selite: "Sanat, yhdyssanat ja sananlaskut", ikoni: "A" },
+  { id: "logiikka", nimi: "Logiikka", selite: "Päättely, suhteet ja kuviot", ikoni: "◇" },
+  { id: "hahmotus", nimi: "Hahmotus", selite: "Muodot, palapelit, kierto ja peili", ikoni: "△" }
 ];
 
 const LAJI_NIMET = {
   viisiottelu: "Viisiottelu",
+  paivan_haaste: "Päivän haaste",
   matematiikka: "Matematiikka",
   muisti: "Muisti",
   kieli: "Kieli",

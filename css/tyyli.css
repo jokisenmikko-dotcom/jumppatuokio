@@ -1006,3 +1006,67 @@ button, a {
 @media (min-width: 901px) {
   #app { max-width: 720px; padding-top: max(36px, env(safe-area-inset-top, 0px)); }
 }
+
+
+/* v0.4 lisäykset */
+
+.versio-merkki {
+  margin: 14px 0 0;
+  text-align: center;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 0.82em;
+  color: var(--ink-soft);
+}
+
+.pari-ruudukko.nelja {
+  grid-template-columns: repeat(4, 1fr);
+  max-width: 460px;
+}
+
+.muoto-solu.kolo {
+  background: #fff6d8;
+  border: 2px dashed var(--gold);
+}
+
+.kuvio-3x3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  width: min(240px, 100%);
+  margin: 0 auto 8px;
+}
+
+.kuvio-3x3 .kuvio-solu {
+  height: 68px;
+  font-size: 1.6em;
+}
+
+.vari-pallo.sininen { background: #2d5f9a; }
+.vari-pallo.luumu { background: #7b3f61; }
+
+.analogia-kehys {
+  text-align: center;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-weight: 700;
+  font-size: 1.15em;
+  color: var(--accent-dark);
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin: 4px 0 8px;
+}
+
+@media (max-width: 520px) {
+  .pari-ruudukko.nelja {
+    gap: 8px;
+  }
+  .pari-ruudukko.nelja .pari-kortti {
+    min-height: 64px;
+    font-size: 1.6em;
+  }
+  .kuvio-3x3 .kuvio-solu {
+    height: 58px;
+    font-size: 1.4em;
+  }
+}
