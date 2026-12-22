@@ -1,11 +1,50 @@
+let _rng = null;
+
+function _satunnaisLuku() {
+  return _rng ? _rng() : Math.random();
+}
+
+function luoSiemenRng(teksti) {
+  let h = 2166136261 >>> 0;
+  for (let i = 0; i < teksti.length; i++) {
+    h ^= teksti.charCodeAt(i);
+    h = Math.imul(h, 16777619) >>> 0;
+  }
+  let a = h || 123456789;
+  return function () {
+    a = (a + 0x6D2B79F5) >>> 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function paivanAvain() {
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const p = String(d.getDate()).padStart(2, "0");
+  return y + "-" + m + "-" + p;
+}
+
+function kaytaSiementa(avain, fn) {
+  const edellinen = _rng;
+  _rng = luoSiemenRng(String(avain));
+  try {
+    return fn();
+  } finally {
+    _rng = edellinen;
+  }
+}
+
 function satunnais(min, max) {
-  return min + Math.floor(Math.random() * (max - min + 1));
+  return min + Math.floor(_satunnaisLuku() * (max - min + 1));
 }
 
 function sekoita(arr) {
   const a = arr.slice();
   for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
+    const j = Math.floor(_satunnaisLuku() * (i + 1));
     const t = a[i];
     a[i] = a[j];
     a[j] = t;
@@ -14,7 +53,7 @@ function sekoita(arr) {
 }
 
 function poimi(arr) {
-  return arr[Math.floor(Math.random() * arr.length)];
+  return arr[Math.floor(_satunnaisLuku() * arr.length)];
 }
 
 function poimiMonta(arr, n) {
@@ -35,7 +74,7 @@ function neljaLukua(oikea) {
   const span = Math.max(3, Math.round(Math.abs(oikea) * 0.25) || 4);
   while (set.size < 4 && suoj++ < 100) {
     const d = satunnais(1, span);
-    const merkki = Math.random() < 0.5 ? -1 : 1;
+    const merkki = _satunnaisLuku() < 0.5 ? -1 : 1;
     const v = oikea + merkki * d;
     if (v !== oikea && v >= 0) set.add(v);
   }
